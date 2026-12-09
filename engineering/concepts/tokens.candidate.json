@@ -1,0 +1,78 @@
+{
+  "name": "Editorial Ledger",
+  "colors": {
+    "canvas": "#F5F0E8",
+    "surface": "#FFF9F2",
+    "ink": "#392A32",
+    "muted": "#705761",
+    "accent": "#59273F",
+    "onAccent": "#FFFFFF",
+    "positive": "#365F4E",
+    "negative": "#963E4E",
+    "border": "#D9CFC6"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40
+  ],
+  "radius": [
+    8,
+    12,
+    16,
+    24
+  ],
+  "fontSizes": [
+    12,
+    14,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48
+  ],
+  "touchMin": 44,
+  "contrastChecks": [
+    {
+      "foreground": "ink",
+      "background": "canvas",
+      "ratio": 11.93
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "ratio": 5.74
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 12.95
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 6.23
+    },
+    {
+      "foreground": "onAccent",
+      "background": "accent",
+      "ratio": 11.75
+    },
+    {
+      "foreground": "positive",
+      "background": "canvas",
+      "ratio": 6.38
+    },
+    {
+      "foreground": "negative",
+      "background": "canvas",
+      "ratio": 5.98
+    }
+  ],
+  "status": "candidate"
+}
