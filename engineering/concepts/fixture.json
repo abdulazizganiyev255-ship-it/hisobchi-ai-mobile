@@ -1,0 +1,58 @@
+{
+  "source": "src/data/demo.ts at 2301b8ec39ad54de7086aae6fe640a980dad97b0",
+  "mode": "demo",
+  "period": {
+    "start": "2026-11-19",
+    "end": "2026-11-22"
+  },
+  "transactions": [
+    {
+      "id": "1",
+      "date": "2026-11-22",
+      "title": "Oziq-ovqat",
+      "category": "Xarid",
+      "amount": -85000
+    },
+    {
+      "id": "2",
+      "date": "2026-11-22",
+      "title": "Transport",
+      "category": "Yo‘l haqi",
+      "amount": -12000
+    },
+    {
+      "id": "3",
+      "date": "2026-11-21",
+      "title": "Kafe",
+      "category": "Ovqatlanish",
+      "amount": -42000
+    },
+    {
+      "id": "4",
+      "date": "2026-11-20",
+      "title": "Ish haqi",
+      "category": "Daromad",
+      "amount": 3000000
+    },
+    {
+      "id": "5",
+      "date": "2026-11-19",
+      "title": "Salomatlik",
+      "category": "Xizmatlar",
+      "amount": -120000
+    }
+  ],
+  "expected": {
+    "income": 3000000,
+    "expense": 259000,
+    "net": 2741000,
+    "dailyExpense": [
+      120000,
+      0,
+      42000,
+      97000
+    ],
+    "safeToSpend": null,
+    "balance": null
+  }
+}

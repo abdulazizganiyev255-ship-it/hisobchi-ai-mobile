@@ -1,0 +1,78 @@
+{
+  "name": "Precision Finance",
+  "colors": {
+    "canvas": "#F5F7F9",
+    "surface": "#FFFFFF",
+    "ink": "#142332",
+    "muted": "#627186",
+    "accent": "#245AC6",
+    "onAccent": "#FFFFFF",
+    "positive": "#23634F",
+    "negative": "#A43E45",
+    "border": "#DEE5EC"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40
+  ],
+  "radius": [
+    8,
+    12,
+    16,
+    24
+  ],
+  "fontSizes": [
+    12,
+    14,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48
+  ],
+  "touchMin": 44,
+  "contrastChecks": [
+    {
+      "foreground": "ink",
+      "background": "canvas",
+      "ratio": 14.86
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "ratio": 4.63
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 15.95
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 4.97
+    },
+    {
+      "foreground": "onAccent",
+      "background": "accent",
+      "ratio": 6.26
+    },
+    {
+      "foreground": "positive",
+      "background": "canvas",
+      "ratio": 6.59
+    },
+    {
+      "foreground": "negative",
+      "background": "canvas",
+      "ratio": 5.83
+    }
+  ],
+  "status": "candidate"
+}
