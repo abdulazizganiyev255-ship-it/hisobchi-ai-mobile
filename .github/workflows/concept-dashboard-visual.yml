@@ -1,0 +1,32 @@
+name: Concept dashboard visual test
+on:
+  push:
+    branches: ['design/v2-concept-*']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: '1'
+      SMOKE_URL: http://127.0.0.1:8093
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: nohup npx expo start --web --port 8093 --clear > /tmp/concept-expo.log 2>&1 &
+      - run: node scripts/test-reboot-web.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concept-screens
+          path: artifacts/reboot/*.png
+          if-no-files-found: warn
+      - run: cat /tmp/concept-expo.log || true
+        if: failure()
