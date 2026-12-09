@@ -1,152 +1,24 @@
-import {Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
-import {AppIcon} from '../components/AppIcon';
-import {formatMoney, type Transaction} from '../data/demo';
-import {T} from './theme';
-import {ActionButton, Eyebrow, Header, SampleFlag, SectionHead, TransactionLine} from './UI';
-import {FlowPlot} from './FlowPlot';
-import {recentRecords, sessionReport} from './finance';
-
+import {Pressable,ScrollView,StyleSheet,Text,View,useWindowDimensions,} from 'react-native';
+import Svg,{Line,Path,Circle} from 'react-native-svg';
+import type {AnalyticsReport} from '../data/analytics';
+import {formatMoney,type Transaction} from '../data/demo';
+import {sessionReport,recentRecords} from './finance';
+const C={"canvas":"#101218","surface":"#1C1E29","ink":"#F5F2FF","muted":"#B6B1C2","accent":"#C5B6F5","onAccent":"#171323","positive":"#A5D6BB","negative":"#E6B6AD","border":"#39394A"};
 type Props={items:Transaction[];onExpense:()=>void;onIncome:()=>void;onActivity:()=>void;onEdit:(item:Transaction)=>void;onSafeInfo:()=>void};
-
-export function Overview({items,onExpense,onIncome,onActivity,onEdit,onSafeInfo}:Props) {
-  const report=sessionReport(items), recent=recentRecords(items);
-  const compact=useWindowDimensions().width<365;
-  return (
-    <ScrollView testID="reboot-home" style={s.root} contentContainerStyle={s.content}>
-      <Header/>
-      <View style={s.rule}/>
-      <SampleFlag/>
-      <View style={s.hero} testID="reboot-hero">
-        <View style={s.overline}><Eyebrow>01 / 04  —  MOLIYAVIY KO‘RINISH</Eyebrow><Text style={s.serial}>PUL IZI®</Text></View>
-        <Text style={s.caption}>Qaydlar bo‘yicha farq</Text>
-        <View style={s.figureRow}>
-          <Text testID="reboot-net" style={[s.figure,compact&&{fontSize:37}]}
-            numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-            {formatMoney(report.net).replace(/ so‘m$/,'')}
-          </Text>
-          <View style={s.figureMark}><View style={s.markTall}/><View style={s.markDot}/></View>
-        </View>
-        <Text style={s.unit}>SO‘M <Text style={s.factual}>· Kirim − chiqim, bank balansi emas</Text></Text>
-      </View>
-
-      <View style={s.metrics}>
-        <View style={s.metric}><Text style={s.metricKicker}><Text style={{color:T.positive}}>■ </Text>KIRIM</Text>
-          <Text testID="reboot-income" style={s.metricValue} numberOfLines={1} adjustsFontSizeToFit>{formatMoney(report.income)}</Text>
-          <Text style={s.metricCaption}>Qayd etilgan tushum</Text></View>
-        <View style={s.divider}/>
-        <View style={s.metric}><Text style={s.metricKicker}><Text style={{color:T.coral}}>■ </Text>CHIQIM</Text>
-          <Text testID="reboot-expense" style={s.metricValue} numberOfLines={1} adjustsFontSizeToFit>{formatMoney(report.expense)}</Text>
-          <Text style={s.metricCaption}>Qayd etilgan sarf</Text></View>
-      </View>
-
-      <View style={s.actionHead}><Eyebrow>TEZKOR AMALLAR</Eyebrow><Text style={s.actionNote}>Bir yozuv · aniq nazorat</Text></View>
-      <View style={s.actionRow}>
-        <View style={{flex:1}}><ActionButton title="Xarajat" onPress={onExpense} testID="reboot-add-expense"/></View>
-        <View style={{flex:1}}><ActionButton title="Daromad" secondary onPress={onIncome} testID="reboot-add-income"/></View>
-      </View>
-
-      <Pressable testID="reboot-safe-info" accessibilityRole="button"
-        accessibilityLabel="Xavfsiz sarflash holati haqida" onPress={onSafeInfo} style={s.safe}>
-        <View style={s.safeIcon}><AppIcon name="shield" size={20} color={T.cobalt}/></View>
-        <View style={{flex:1,minWidth:0}}><Text style={s.safeTitle}>Bugun xavfsiz sarflash</Text>
-          <Text style={s.safeDetail}>Hisoblar ulanmaguncha hisoblanmaydi</Text></View>
-        <AppIcon name="chevron" color={T.cobalt} size={18}/>
-      </Pressable>
-
-      <View style={s.section}><SectionHead title="Xarajatlar izi" note="SESSIYA YOZUVLARI"/>
-        <View style={s.chartPanel}>
-          <View style={s.plotHead}><Eyebrow>QAYD ETILGAN KUNLAR</Eyebrow>
-            <Text style={s.plotCount}>{report.days.length} KUN</Text></View>
-          <FlowPlot days={report.days}/>
-          <Text style={s.plotNote}>Grafik faqat kiritilgan operatsiyalarni ifodalaydi. Bashorat emas.</Text>
-        </View>
-      </View>
-
-      {report.categories.length>0?(
-        <View style={s.signal} testID="reboot-spending-signal">
-          <View style={s.signalHead}>
-            <Eyebrow>ASOSIY XARAJAT SIGNALI</Eyebrow>
-            <Text style={s.signalStatus}>SESSIYADAN</Text>
-          </View>
-          <Text style={s.signalTitle}>Qaysi yo‘nalish ko‘proq?</Text>
-          <View style={s.signalFigure}>
-            <Text testID="reboot-top-category" style={s.signalCategory} numberOfLines={1}>
-              {report.categories[0].name}
-            </Text>
-            <Text style={s.signalMoney}>{formatMoney(report.categories[0].amount)}</Text>
-          </View>
-          <View style={s.signalProgress}>
-            <View style={[s.signalProgressFill,{width:(String(report.categories[0].percent)+'%') as import('react-native').DimensionValue}]}/>
-          </View>
-          <View style={s.signalFooter}>
-            <Text style={s.signalFootnote}>{report.categories[0].percent}% · barcha qayd etilgan xarajatlardan</Text>
-            <Pressable testID="reboot-signal-details" accessibilityRole="button"
-              accessibilityLabel="Xarajatlarni Faoliyatda ko‘rish"
-              onPress={onActivity} style={s.signalLink}>
-              <Text style={s.signalLinkText}>Tekshirish</Text>
-              <AppIcon name="chevron" size={15} color={T.cobalt}/>
-            </Pressable>
-          </View>
-        </View>
-      ):null}
-
-      <View style={s.section}><SectionHead title="Oxirgi yozuvlar" note="OPERATSIYALAR" action="Barchasi" onAction={onActivity}/>
-        <View style={s.list}>{recent.length?recent.map(x=>
-          <TransactionLine key={x.id} item={x} onPress={()=>onEdit(x)}/>):
-          <Text style={s.empty}>Yozuv yo‘q. Yuqoridan birinchi operatsiyani qo‘shing.</Text>}</View>
-      </View>
-      <Text style={s.foot}>NAMUNA · ILAVA YOPILGANDA SESSIYA MA’LUMOTLARI SAQLANMAYDI</Text>
-    </ScrollView>
-  );
-}
-
-const s=StyleSheet.create({
-  root:{flex:1,backgroundColor:T.canvas},content:{paddingHorizontal:18,paddingTop:7,paddingBottom:40},
-  rule:{height:1,backgroundColor:T.border,marginTop:4,marginBottom:11},
-  hero:{paddingTop:23,paddingBottom:17},
-  overline:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},
-  serial:{color:T.cobalt,fontSize:10,fontWeight:'900',letterSpacing:.8},
-  caption:{fontSize:17,fontWeight:'600',color:T.secondary,marginTop:15},
-  figureRow:{flexDirection:'row',alignItems:'center',gap:7,marginTop:3},
-  figure:{flex:1,minWidth:0,fontSize:45,fontWeight:'900',letterSpacing:-2.1,color:T.ink,includeFontPadding:false},
-  figureMark:{height:45,width:14,alignItems:'flex-end',justifyContent:'space-between'},
-  markTall:{height:28,width:11,borderRadius:2,backgroundColor:T.cobalt},
-  markDot:{height:7,width:7,borderRadius:2,backgroundColor:T.cobalt},
-  unit:{color:T.cobalt,fontWeight:'900',fontSize:12,letterSpacing:.5,marginTop:6},
-  factual:{fontSize:10,fontWeight:'600',color:T.muted,letterSpacing:0},
-  metrics:{flexDirection:'row',borderTopWidth:1,borderBottomWidth:1,borderColor:T.border,paddingVertical:15,gap:12},
-  metric:{flex:1,minWidth:0},
-  metricKicker:{fontSize:10,fontWeight:'900',letterSpacing:1.1,color:T.muted},
-  metricValue:{fontSize:18,fontWeight:'900',color:T.ink,marginTop:8,letterSpacing:-.5},
-  metricCaption:{fontSize:10,color:T.muted,marginTop:4},
-  divider:{width:1,backgroundColor:T.border},
-  actionHead:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:18,marginBottom:9},
-  actionNote:{fontSize:10,color:T.muted},
-  actionRow:{flexDirection:'row',gap:8},
-  safe:{minHeight:70,backgroundColor:T.paper,marginTop:13,borderWidth:1,borderColor:T.border,borderRadius:12,
-    padding:11,flexDirection:'row',alignItems:'center',gap:9},
-  safeIcon:{width:40,height:40,borderRadius:10,backgroundColor:T.cobaltWash,alignItems:'center',justifyContent:'center'},
-  safeTitle:{fontSize:13,fontWeight:'800',color:T.ink},
-  safeDetail:{fontSize:10,color:T.muted,marginTop:4,lineHeight:15},
-  section:{marginTop:25},
-  chartPanel:{backgroundColor:T.paper,borderWidth:1,borderColor:T.border,borderRadius:14,paddingHorizontal:13,paddingTop:12,paddingBottom:13},
-  plotHead:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},
-  plotCount:{fontSize:9,fontWeight:'800',color:T.cobalt,letterSpacing:.6},
-  plotNote:{fontSize:10,color:T.muted,marginTop:9,lineHeight:15},
-  list:{borderWidth:1,borderColor:T.border,borderRadius:13,backgroundColor:T.paper,paddingHorizontal:12},
-  empty:{fontSize:12,paddingVertical:20,color:T.muted},
-  signal:{marginTop:27,backgroundColor:T.cobaltWash,borderWidth:1,borderColor:'#D1DDFB',borderRadius:13,padding:15},
-  signalHead:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:8},
-  signalStatus:{fontSize:9,fontWeight:'900',letterSpacing:.7,color:T.cobalt},
-  signalTitle:{fontSize:13,color:T.secondary,marginTop:11,fontWeight:'700'},
-  signalFigure:{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',gap:8,marginTop:5},
-  signalCategory:{fontSize:20,fontWeight:'900',color:T.ink,letterSpacing:-.6,flex:1},
-  signalMoney:{fontSize:13,fontWeight:'800',color:T.ink},
-  signalProgress:{height:5,backgroundColor:'#D0D9F6',borderRadius:3,overflow:'hidden',marginTop:15},
-  signalProgressFill:{height:5,borderRadius:3,backgroundColor:T.cobalt},
-  signalFooter:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:7,marginTop:10},
-  signalFootnote:{flex:1,fontSize:10,lineHeight:15,color:T.muted},
-  signalLink:{minHeight:44,flexDirection:'row',alignItems:'center',gap:2},
-  signalLinkText:{fontSize:11,color:T.cobalt,fontWeight:'900'},
-  foot:{color:T.muted,fontSize:9,fontWeight:'800',letterSpacing:.45,marginTop:24},
-});
+function Chart({report}:{report:AnalyticsReport}){const days=report.days;const max=Math.max(1,...days.map(d=>d.expense));const points=days.map((d,i)=>({x:24+252*(i+.5)/Math.max(1,days.length),y:94-76*d.expense/max}));return <View testID="reboot-chart" style={s.chart}><Text style={s.muted}>Qayd etilgan kunlar · chiziq · UZS</Text>{!days.length?<Text style={s.body}>Hozircha yozuv yo‘q.</Text>:<><Svg width="100%" height={112} viewBox="0 0 300 112" accessible accessibilityRole="image" accessibilityLabel={days.map(d=>d.date+': '+formatMoney(d.expense)).join('; ')}><Line x1={18} y1={94} x2={282} y2={94} stroke={C.muted} strokeWidth={1}/>{points.length>1?<Path d={'M '+points.map(p=>p.x+' '+p.y).join(' L ')+' L '+points[points.length-1].x+' 94 L '+points[0].x+' 94 Z'} fill={C.accent} opacity={.13}/>:null}{points.length>1?<Path d={'M '+points.map(p=>p.x+' '+p.y).join(' L ')} stroke={C.accent} strokeWidth={2.5} fill="none"/>:null}{points.map((p,i)=><Circle key={days[i].date} cx={p.x} cy={p.y} r={3} fill={C.accent}/>)}</Svg><View style={s.row}><Text style={s.muted}>{days[0].date}</Text><Text style={s.muted}>{days[days.length-1].date}</Text></View><Text style={s.muted}>Eng katta kunlik xarajat: {formatMoney(Math.max(...days.map(d=>d.expense)))}</Text></>}</View>}
+function Action({title,id,onPress,secondary=false}:{title:string;id:string;onPress:()=>void;secondary?:boolean}){return <Pressable testID={id} accessibilityRole="button" onPress={onPress} style={({pressed})=>[s.action,secondary&&s.secondary,pressed&&{opacity:.8}]}><Text style={[s.actionText,secondary&&{color:C.accent}]}>{title}</Text></Pressable>}
+export function Overview({items,onExpense,onIncome,onActivity,onEdit,onSafeInfo}:Props){
+const report=sessionReport(items),recent=recentRecords(items);const {width,fontScale}=useWindowDimensions();const stack=width<350&&fontScale>1.2||fontScale>=1.6;
+return <ScrollView testID="reboot-home" style={s.root} contentContainerStyle={s.content}>
+<View style={s.row}><Text style={s.brand}>hisobchi.</Text><Text testID="reboot-demo-flag" style={s.flag}>NAMUNA · SESSIYA</Text></View>
+<View testID="reboot-hero" style={s.hero}><Text style={s.muted}>Qaydlar bo‘yicha farq</Text><Text testID="reboot-net" style={[s.money,width<350&&{fontSize:34}]}>{formatMoney(report.net).replace(/ so‘m$/,'')}</Text><Text style={s.muted}>UZS · Kirim − chiqim, bank balansi emas</Text></View>
+<View style={[s.metrics,stack&&{flexDirection:'column'}]}><View style={s.metric}><Text style={s.muted}>Kirim</Text><Text testID="reboot-income" style={[s.value,{color:C.positive}]}>{formatMoney(report.income)}</Text></View><View style={s.metric}><Text style={s.muted}>Chiqim</Text><Text testID="reboot-expense" style={s.value}>{formatMoney(report.expense)}</Text></View></View>
+<View style={[s.actions,stack&&{flexDirection:'column'}]}><Action title="+ Xarajat" id="reboot-add-expense" onPress={onExpense}/><Action title="+ Daromad" id="reboot-add-income" onPress={onIncome} secondary/></View>
+<Pressable testID="reboot-safe-info" accessibilityRole="button" accessibilityLabel="Xavfsiz sarflash holati haqida" onPress={onSafeInfo} style={s.safe}><View style={{flex:1,gap:4}}><Text style={s.label}>Xavfsiz sarflash</Text><Text style={s.muted}>Hisoblar ulanmagan</Text></View><Text style={s.value}>—</Text></Pressable>
+<Text style={s.section}>Xarajatlar izi</Text><Chart report={report}/>{report.chartTruncated?<Text style={s.muted}>Kunlik grafik oxirgi 7 qayd sanasi bilan cheklangan.</Text>:null}
+{report.categories.length>0?<View testID="reboot-spending-signal" style={s.signal}><Text style={s.muted}>Eng katta xarajat yo‘nalishi</Text><Text testID="reboot-top-category" style={s.section}>{report.categories[0].name}</Text><Text style={s.body}>{formatMoney(report.categories[0].amount)} · {report.categories[0].percent}%</Text><Pressable testID="reboot-signal-details" accessibilityRole="button" onPress={onActivity} style={s.link}><Text style={s.linkText}>Tekshirish →</Text></Pressable></View>:null}
+<View style={s.row}><Text style={[s.section,{flex:1}]}>Oxirgi yozuvlar</Text><Pressable accessibilityRole="button" onPress={onActivity} style={s.link}><Text style={s.linkText}>Barchasi</Text></Pressable></View>
+{recent.length?recent.map(item=><Pressable key={item.id} testID={'reboot-item-'+item.id} accessibilityRole="button" onPress={()=>onEdit(item)} style={s.record}><View style={{flex:1,minWidth:0}}><Text style={s.label}>{item.title}</Text><Text style={s.muted}>{item.occurredOn} · {item.category}</Text></View><Text style={[s.body,{color:item.amount>0?C.positive:C.negative,flexShrink:1,textAlign:'right'}]}>{item.amount>0?'+':''}{formatMoney(item.amount)}</Text></Pressable>):<Text style={s.muted}>Yozuv yo‘q. Birinchi operatsiyani qo‘shing.</Text>}
+<Text style={s.muted}>Namuna · sessiya tugaganda yozuvlar saqlanmaydi.</Text>
+</ScrollView>}
+const s=StyleSheet.create({root:{flex:1,backgroundColor:C.canvas},content:{paddingHorizontal:18,paddingTop:12,paddingBottom:32,gap:12},row:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,flexWrap:'wrap'},brand:{fontSize:24,fontWeight:'800',color:C.accent,letterSpacing:-1},flag:{fontSize:10,fontWeight:'700',color:C.muted},hero:{paddingVertical:12,gap:6,backgroundColor:C.surface,borderRadius:16,paddingHorizontal:14},money:{fontSize:42,fontWeight:'700',letterSpacing:-1.5,color:C.ink,fontVariant:['tabular-nums']},muted:{color:C.muted,fontSize:12,lineHeight:17},body:{color:C.ink,fontSize:14,lineHeight:20},label:{color:C.ink,fontSize:14,fontWeight:'700'},value:{color:C.ink,fontSize:17,fontWeight:'700',fontVariant:['tabular-nums']},metrics:{flexDirection:'row',gap:12},metric:{flex:1,minWidth:0,gap:4,paddingVertical:8,backgroundColor:C.surface,borderRadius:12,paddingHorizontal:12},actions:{flexDirection:'row',gap:8},action:{flex:1,minHeight:48,padding:10,alignItems:'center',justifyContent:'center',backgroundColor:C.accent,borderRadius:10},secondary:{backgroundColor:C.canvas,borderWidth:1,borderColor:C.accent},actionText:{fontWeight:'700',color:C.onAccent,fontSize:14},safe:{minHeight:54,flexDirection:'row',alignItems:'center',gap:10,borderWidth:1,borderColor:C.border,borderRadius:12,padding:10},section:{fontSize:18,fontWeight:'700',color:C.ink,letterSpacing:-.3},chart:{gap:9,padding:12,backgroundColor:C.surface,borderRadius:12},signal:{gap:6,padding:14,borderWidth:1,borderColor:C.border,borderRadius:12},link:{minHeight:44,justifyContent:'center'},linkText:{color:C.accent,fontWeight:'700',fontSize:13},record:{flexDirection:'row',alignItems:'center',gap:10,minHeight:58,paddingVertical:9,borderBottomWidth:1,borderColor:C.border}});
