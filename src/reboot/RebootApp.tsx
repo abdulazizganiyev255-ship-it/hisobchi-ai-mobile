@@ -14,6 +14,8 @@ import {sampleItems} from './finance';
 import {T} from './theme';
 import {Eyebrow} from './UI';
 
+const homePalette={"canvas":"#F5F0E8","surface":"#FFF9F2","muted":"#705761","accent":"#59273F","border":"#D9CFC6"};
+
 type Tab='home'|'activity'|'analysis'|'profile';
 const tabs:{key:Tab;label:string;icon:IconName}[]=[
   {key:'home',label:'Bosh sahifa',icon:'home'},
@@ -60,9 +62,11 @@ function Workspace(){
     return ()=>listener.remove();
   },[tab,editor,safeInfo]);
 
+  const isConceptHome=tab==='home'&&editor===null;
+  const navPalette=isConceptHome?homePalette:{canvas:T.canvas,surface:T.paper,muted:T.muted,accent:T.cobalt,border:T.border};
   return (
-    <SafeAreaView style={s.safe} edges={['top','bottom']}>
-      <StatusBar style="dark"/>
+    <SafeAreaView style={[s.safe,{backgroundColor:navPalette.canvas}]} edges={['top','bottom']}>
+      <StatusBar style={'dark'}/>
       <View style={s.body}>
         {editor!==null?(
           <Entry key={editor==='new'?'create':editor.id}
@@ -83,7 +87,7 @@ function Workspace(){
         )}
       </View>
       {editor===null?(
-        <View style={s.nav} accessibilityRole="tablist" testID="reboot-bottom-nav">
+        <View style={[s.nav,{backgroundColor:navPalette.surface,borderTopColor:navPalette.border}]} accessibilityRole="tablist" testID="reboot-bottom-nav">
           {tabs.map(item=>{
             const active=tab===item.key;
             return (
@@ -92,9 +96,9 @@ function Workspace(){
                 accessibilityState={{selected:active}}
                 onPress={()=>setTab(item.key)}
                 style={({pressed})=>[s.tab,pressed&&{opacity:.72}]}>
-                <View style={[s.tabIndicator,active&&s.tabIndicatorActive]}/>
-                <AppIcon name={item.icon} size={21} color={active?T.cobalt:T.muted}/>
-                <Text numberOfLines={1} style={[s.tabText,active&&s.tabTextActive]}>{item.label}</Text>
+                <View style={[s.tabIndicator,active&&{backgroundColor:navPalette.accent}]}/>
+                <AppIcon name={item.icon} size={21} color={active?navPalette.accent:navPalette.muted}/>
+                <Text style={[s.tabText,{color:active?navPalette.accent:navPalette.muted},active&&{fontWeight:'900'}]}>{item.label}</Text>
               </Pressable>
             );
           })}
@@ -133,7 +137,7 @@ const s=StyleSheet.create({
   safe:{flex:1,backgroundColor:T.canvas},
   body:{flex:1,minHeight:0},
   nav:{flexDirection:'row',backgroundColor:T.paper,borderTopWidth:1,borderTopColor:T.border,paddingTop:4,paddingBottom:4},
-  tab:{flex:1,minWidth:0,minHeight:62,alignItems:'center',justifyContent:'center',gap:5},
+  tab:{flex:1,minWidth:0,minHeight:56,paddingVertical:6,alignItems:'center',justifyContent:'center',gap:5},
   tabIndicator:{position:'absolute',top:0,width:31,height:3,borderRadius:2,backgroundColor:'transparent'},
   tabIndicatorActive:{backgroundColor:T.cobalt},
   tabText:{fontSize:10,fontWeight:'700',color:T.muted},
