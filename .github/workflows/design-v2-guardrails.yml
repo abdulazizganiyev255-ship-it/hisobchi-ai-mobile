@@ -1,0 +1,29 @@
+name: Design v2 guardrails
+on:
+  push:
+    branches: ['chore/v2-*', 'design/v2-*', 'feat/v2-*', 'integration/design-v2']
+  pull_request:
+    branches: ['integration/design-v2']
+permissions:
+  contents: read
+jobs:
+  guardrail-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engineering/guardrails.test.cjs
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:transactions && npm run test:analytics && npm run test:calendar && npm run test:integration && npm run test:finance-foundation && node scripts/test-reboot-contract.cjs
+      - run: npx expo export --platform web --output-dir artifacts/design-v2-web --clear

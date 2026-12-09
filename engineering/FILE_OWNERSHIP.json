@@ -1,0 +1,41 @@
+{
+  "shared": [
+    "App.tsx",
+    "package.json",
+    "package-lock.json",
+    "app.json",
+    "src/theme/",
+    "src/reboot/theme.ts",
+    "src/reboot/RebootApp.tsx",
+    "src/reboot/UI.tsx"
+  ],
+  "protected": [
+    "src/domain/",
+    "src/services/",
+    "src/data/",
+    "src/reboot/finance.ts",
+    ".github/workflows/",
+    "engineering/",
+    "AGENTS.md",
+    ".agents/skills/"
+  ],
+  "screenOwners": {
+    "overview": [
+      "src/reboot/Overview.tsx"
+    ],
+    "activity": [
+      "src/reboot/Activity.tsx",
+      "src/reboot/Entry.tsx",
+      "src/reboot/Calendar.tsx"
+    ],
+    "analysis": [
+      "src/reboot/Analysis.tsx",
+      "src/reboot/FlowPlot.tsx",
+      "src/components/finance/"
+    ],
+    "profile": [
+      "src/reboot/Profile.tsx"
+    ]
+  },
+  "rule": "Task allowlist required; protected/shared changes require explicit owner review. These initial paths are based on baseline tree, not exhaustive."
+}

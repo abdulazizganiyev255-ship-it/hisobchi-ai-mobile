@@ -1,0 +1,15 @@
+{
+  "id": "HIS-V2-EXAMPLE",
+  "baseSha": "c1d4062ca18fba83016c1325669aef8e76721131",
+  "targetBranch": "feat/v2-dashboard",
+  "allowedPaths": [
+    "src/reboot/Overview.tsx"
+  ],
+  "protectedApproval": [],
+  "acceptance": [
+    "preserve finance semantics",
+    "real screenshot",
+    "regression"
+  ],
+  "status": "NOT_STARTED"
+}

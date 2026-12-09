@@ -1,0 +1,97 @@
+{
+  "existing": [
+    "design-orchestrator",
+    "creative-direction",
+    "finance-ux-audit",
+    "component-quality-gate"
+  ],
+  "original": [
+    {
+      "name": "reference-intelligence",
+      "gate": "G01",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "visual-decomposition",
+      "gate": "G02",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "fintech-art-direction",
+      "gate": "G03",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "ux-architecture",
+      "gate": "G04",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "design-foundations",
+      "gate": "G05",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "asset-engineering",
+      "gate": "G06",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "screen-engineering",
+      "gate": "G07-G08",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "interaction-motion",
+      "gate": "G09",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "visual-audit",
+      "gate": "G10",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "technical-audit",
+      "gate": "G11",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "release-evaluator",
+      "gate": "G12",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    },
+    {
+      "name": "skill-intelligence",
+      "gate": "G00-G12",
+      "status": "candidate",
+      "benchmark": "NOT_TESTED"
+    }
+  ],
+  "externalCandidates": [
+    {
+      "url": "https://github.com/anthropics/skills",
+      "purpose": "art direction"
+    },
+    {
+      "url": "https://github.com/pbakaus/impeccable",
+      "purpose": "visual critique"
+    },
+    {
+      "url": "https://github.com/emilkowalski/skills",
+      "purpose": "motion"
+    }
+  ],
+  "externalStatus": "Not installed or benchmarked; inspect license and pinned revision before adoption"
+}

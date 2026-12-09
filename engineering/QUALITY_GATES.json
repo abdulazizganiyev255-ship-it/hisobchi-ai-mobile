@@ -1,0 +1,33 @@
+{
+  "target": 95,
+  "mandatory": [
+    "financial semantics preserved",
+    "approved visual target",
+    "scope checked",
+    "actual render",
+    "no P0/P1",
+    "typecheck and applicable regression",
+    "accessibility checks",
+    "asset provenance",
+    "evidence and review"
+  ],
+  "weights": {
+    "artDirection": 15,
+    "composition": 15,
+    "typography": 10,
+    "charts": 10,
+    "ux": 15,
+    "designSystem": 10,
+    "responsiveAccessibility": 10,
+    "engineeringRegression": 15
+  },
+  "statuses": [
+    "NOT_STARTED",
+    "IN_PROGRESS",
+    "VERIFYING",
+    "FAILED",
+    "BLOCKED",
+    "PASSED",
+    "SKIPPED"
+  ]
+}

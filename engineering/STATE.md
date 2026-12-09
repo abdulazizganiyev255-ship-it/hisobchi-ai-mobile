@@ -1,0 +1,2 @@
+# State
+M001 governance saved separately at 66ee151c000a74b7026068834b86cd33fd2a5aa4. M002 selected baseline c1d4062ca18fba83016c1325669aef8e76721131; historical CI run 45450717134 succeeded, not rerun in this session. M003 guardrail implementation on chore/v2-engineering-guardrails; pending CI/review. Main and integration remain unchanged. Next: verify guardrails, approve integration, G01 fintech research. No concept selected. Backend live integration and native visual audit unverified.
