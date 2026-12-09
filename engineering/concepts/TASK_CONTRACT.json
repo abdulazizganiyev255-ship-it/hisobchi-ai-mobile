@@ -1,0 +1,21 @@
+{
+  "id": "HIS-M006-B",
+  "baseSha": "2301b8ec39ad54de7086aae6fe640a980dad97b0",
+  "targetBranch": "design/v2-concept-b",
+  "allowedPaths": [
+    "engineering/concepts/"
+  ],
+  "protectedApproval": [
+    "engineering/concepts/CONCEPT.md",
+    "engineering/concepts/tokens.candidate.json",
+    "engineering/concepts/fixture.json",
+    "engineering/concepts/TASK_CONTRACT.json"
+  ],
+  "acceptance": [
+    "independent concept specification",
+    "identical fixture",
+    "candidate contrast checked"
+  ],
+  "status": "VERIFYING",
+  "note": "Engineering path is protected; approval declaration is not independent owner review."
+}

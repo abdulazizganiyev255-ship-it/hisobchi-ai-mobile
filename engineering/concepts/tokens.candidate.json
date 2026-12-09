@@ -1,0 +1,78 @@
+{
+  "name": "Obsidian Flow",
+  "colors": {
+    "canvas": "#101218",
+    "surface": "#1C1E29",
+    "ink": "#F5F2FF",
+    "muted": "#B6B1C2",
+    "accent": "#C5B6F5",
+    "onAccent": "#171323",
+    "positive": "#A5D6BB",
+    "negative": "#E6B6AD",
+    "border": "#39394A"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40
+  ],
+  "radius": [
+    8,
+    12,
+    16,
+    24
+  ],
+  "fontSizes": [
+    12,
+    14,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48
+  ],
+  "touchMin": 44,
+  "contrastChecks": [
+    {
+      "foreground": "ink",
+      "background": "canvas",
+      "ratio": 16.96
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "ratio": 8.97
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 15.02
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 7.94
+    },
+    {
+      "foreground": "onAccent",
+      "background": "accent",
+      "ratio": 9.87
+    },
+    {
+      "foreground": "positive",
+      "background": "canvas",
+      "ratio": 11.53
+    },
+    {
+      "foreground": "negative",
+      "background": "canvas",
+      "ratio": 10.39
+    }
+  ],
+  "status": "candidate"
+}
