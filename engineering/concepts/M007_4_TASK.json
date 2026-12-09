@@ -1,0 +1,25 @@
+{
+  "id": "HIS-M007-4-C",
+  "baseSha": "a238004ef135e88f46843e682af829b2d7f7baa2",
+  "targetBranch": "design/v2-concept-c",
+  "allowedPaths": [
+    "src/reboot/Overview.tsx",
+    "src/reboot/RebootApp.tsx",
+    "engineering/concepts/M007_4_TASK.json",
+    "engineering/concepts/M007_4_CORRECTION.md"
+  ],
+  "protectedApproval": [
+    "src/reboot/RebootApp.tsx",
+    "engineering/concepts/M007_4_TASK.json",
+    "engineering/concepts/M007_4_CORRECTION.md"
+  ],
+  "status": "VERIFYING",
+  "note": "Isolated concept correction; independent shared-shell review pending.",
+  "acceptance": [
+    "preserve data and handler contracts",
+    "compact category layout",
+    "home navigation matches concept",
+    "regression and browser tests",
+    "new screenshot review"
+  ]
+}
