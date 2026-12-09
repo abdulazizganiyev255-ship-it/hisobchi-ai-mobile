@@ -1,0 +1,22 @@
+{
+  "id": "HIS-M007-A",
+  "baseSha": "66000190371d5f033fc51ef798bfd419f8b71cbb",
+  "targetBranch": "design/v2-concept-a",
+  "allowedPaths": [
+    "src/reboot/Overview.tsx",
+    ".github/workflows/concept-dashboard-visual.yml",
+    "engineering/concepts/M007_TASK.json"
+  ],
+  "protectedApproval": [
+    ".github/workflows/concept-dashboard-visual.yml",
+    "engineering/concepts/M007_TASK.json"
+  ],
+  "status": "VERIFYING",
+  "note": "Experimental candidate dashboard only; no final visual approval or merge. Shared shell remains unchanged. Owner review still pending.",
+  "acceptance": [
+    "existing reboot contract",
+    "finance regression",
+    "browser E2E and screenshot capture",
+    "manual visual audit pending"
+  ]
+}
